@@ -299,6 +299,7 @@
                             name="nome" 
                             id="nome"
                             placeholder="Digite seu nome"
+                            minlength="3"
                             required
                         />
 
@@ -319,6 +320,28 @@
                             placeholder="(83) 9 1234-5678"
                             required
                         />
+
+                        <label for="senha">Senha:</label>
+                        <input 
+                            type="password"
+                            name="senha"
+                            id="senha"
+                            placeholder="Crie uma senha"
+                            minlength="5"
+                            required
+                        />
+
+                        <label for="confirmar-senha">Confirme sua senha:</label>
+                        <input 
+                            type="password"
+                            name="confirmar-senha"
+                            id="confirmar-senha"
+                            placeholder="Digite a senha novamente"
+                            minlength="5"
+                            required
+                        />
+                        <span id="mensagem-senha"></span>
+
                     </div>
 
                     <fieldset data-campos="doacao">
@@ -372,10 +395,13 @@
 
                         <label for="cep">CEP:</label>
                         <input type="text" id="cep" name="cep"
-                            placeholder="00000-000" required>
+                            placeholder="00000-000" maxlength="9" required>
 
                         <label for="cidade">Cidade:</label>
-                        <input type="text" id="cidade" name="cidade" required>
+                        <input type="text" id="cidade" name="cidade" readonly required>
+
+                        <label for="estado">Estado:</label>
+                        <input type="text" id="estado" name="estado" readonly required>
 
                         <label for="disponibilidade">Disponibilidade:</label>
                         <select id="disponibilidade" name="disponibilidade" required>
@@ -389,15 +415,14 @@
 
                     <span class="termos">
                         <label for="termos">
-                        <input type="checkbox" name="termos" id="termos">
+                        <input type="checkbox" name="termos" id="termos" required>
                         Concordo em receber informações sobre as ações do Instituto.
                         </label>
                     </span>
 
-                    <button>Cadastrar</button>
-                    
+                    <button>Cadastrar</button> 
+                    <p class="mensagem-cadastrado" id="mensagem-cadastrado" role="status" aria-live="polite"></p> 
                 </form>
-
             </div>
         </section>
 
