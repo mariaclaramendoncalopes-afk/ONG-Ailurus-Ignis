@@ -3,14 +3,6 @@ const grupos  = document.querySelectorAll("[data-campos]");
 const formulario = document.querySelector("#formulario");
 const mensagemCadastrado = document.querySelector("#mensagem-cadastrado");
 
-const senha = document.querySelector("#senha");
-const confirmarSenha = document.querySelector("#confirmar-senha");
-const mensagemSenha = document.querySelector("#mensagem-senha");
-
-const cep = document.querySelector("#cep");
-const cidade = document.querySelector("#cidade");
-const estado = document.querySelector("#estado");
-
 function atualizarFormulario(tipoAjuda){
     grupos.forEach(function(grupo) {
         const selecionado = grupo.dataset.campos === tipoAjuda;
@@ -35,7 +27,14 @@ cards.forEach(function(card) {
     });
 });
 
+
+
+const senha = document.querySelector("#senha");
+const confirmarSenha = document.querySelector("#confirmar-senha");
+const mensagemSenha = document.querySelector("#mensagem-senha");
+
 function validarSenha(){
+
     if (senha.value.length < 5){
         mensagemSenha.textContent = "A senha deve ter pelo menos 5 caracteres.";
         senha.setCustomValidity("A senha deve ter pelo menos 5 caracteres.");
@@ -52,7 +51,101 @@ function validarSenha(){
             mensagemSenha.textContent = "As senhas coincidem!";
         }
     }
+
 }
+
+senha.addEventListener("input", validarSenha);
+confirmarSenha.addEventListener("input", validarSenha);
+
+
+
+const valorDoacao = document.querySelector("#valor-doacao");
+const moeda = document.querySelector("#moeda");
+const btnConverter = document.querySelector("#btn-converter");
+const resultadoConversao = document.querySelector("#resultado-converter");
+
+async function converterDoacao() {
+    const valor = Number(valorDoacao.value);
+    const moedaConverter = moeda.value;
+    resultadoConversao.classList.remove("sucesso", "erro");
+
+    if (!Number.isFinite(valor) || valor < 1) {
+        resultadoConversao.textContent = "Erro: A doação não pode ser continuada, digite um valor válido.";
+
+        resultadoConversao.classList.add("erro");
+
+        return;
+    }
+
+    resultadoConversao.textContent = "Consultando cotação...";
+
+    btnConverter.disabled = true;
+
+    try{
+        const requisicaoAPI = await fetch (
+            `https://economia.awesomeapi.com.br/json/last/${moedaConverter}-BRL`
+        );
+
+        if (!requisicaoAPI.ok){
+            throw new Error("Erro: não foi possível consultar a cotação.");
+        }
+
+        const respostaAPI = await requisicaoAPI.json();
+
+        const cotacao = Number(respostaAPI[moedaConverter + "BRL"].bid);
+
+        if (!Number.isFinite(cotacao) || cotacao <= 0){
+            throw new Error("Cotação inválida.");
+        }
+
+        const valorConvertido = valor / cotacao ;
+
+        resultadoConversao.innerHTML = `<span>Sua doação equivale a</span>
+            <strong>
+                ${valorConvertido.toLocaleString("pt-BR", 
+                    {style: "currency", currency: moedaConverter})}
+            </strong> `;
+        resultadoConversao.classList.add("sucesso");
+
+
+    } catch (erro) {
+        resultadoConversao.textContent = "Erro: Não foi possível consultar a cotação.";
+
+        resultadoConversao.classList.add("erro");
+
+        console.log(erro);
+        
+    } finally {
+        btnConverter.disabled = false;
+    }
+}
+
+btnConverter.addEventListener("click", converterDoacao);
+
+const planoApadrinhamento = document.querySelector("#plano-apadrinhamento");
+const valorPlano = document.querySelector("#valor-plano");
+
+function atualizarValorPlano(){
+    const opcaoSelecionada = planoApadrinhamento.selectedOptions[0];
+    const valor = opcaoSelecionada.dataset.valor;
+
+    if (!valor) {
+        valorPlano.value = "";
+        return;
+    }
+
+    valorPlano.value = Number(valor).toLocaleString("pt-BR",
+        { style: "currency", currency: "BRL" }
+    );
+}
+
+planoApadrinhamento.addEventListener("change", atualizarValorPlano)
+
+
+
+const cep = document.querySelector("#cep");
+const cidade = document.querySelector("#cidade");
+const estado = document.querySelector("#estado");
 
 async function consultarCEP() {
     const informadoCEP = cep.value.replace(/\D/g, "");
@@ -86,25 +179,29 @@ async function consultarCEP() {
     }
 }
 
-senha.addEventListener("input", validarSenha);
-confirmarSenha.addEventListener("input", validarSenha);
+cep.addEventListener("input", consultarCEP);
 
-cep.addEventListener("keyup", consultarCEP);
+
 
 formulario.addEventListener("submit", function(event){
     event.preventDefault();
 
     const nome = document.getElementById("nome").value;
-    const email = document.getElementById("email").value;
-    const telefone = document.getElementById("telefone").value;
-    const senha = document.getElementById("senha").value;
-    const termos = document.getElementById("termos").checked;
+    const grupoAtivo = document.querySelector("[data-campos]:not([hidden])");
+    const tipoAjuda = grupoAtivo.dataset.campos;
+    if (tipoAjuda === "voluntariar" && (!cidade.value || !estado.value)){
+        mensagemCadastrado.textContent = "Informe um CEP válido antes de continuar.";
+        mensagemCadastrado.style.color = "var(--cor-vermelho)";
+        return;
+    }
 
     mensagemCadastrado.textContent = `Cadastro de ${nome} validado com sucesso! `;
+    mensagemCadastrado.style.color = "var(--cor-verde-escuro)";
 
-    window.alert(
-        `Nome: ${nome}\n
-Senha: ${senha}`
-    );
+    formulario.reset();
 
+    mensagemSenha.textContent = "";
+    senha.setCustomValidity("");
+    confirmarSenha.setCustomValidity("");
+    cep.setCustomValidity("");
 });

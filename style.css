@@ -7,6 +7,10 @@
     --cor-marrom-esverdeado: #3A4032;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 *{
     margin: 0;
     padding: 0;
@@ -648,6 +652,17 @@ footer p{
     }
 }
 
+.campo-padrao {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.campo-padrao input {
+    width: 100%;
+    padding: 10px;
+}
+
 .formulario fieldset {
     display: flex;
     flex-direction: column;
@@ -666,4 +681,96 @@ footer p{
 
 .formulario [hidden] {
     display: none;
+}
+
+#resultado-converter {
+    color: var(--cor-beje);
+    background-color: var(--cor-marrom-esverdeado);
+
+    padding: 15px;
+    margin-top: 10px;
+
+    border-radius: 15px;
+    border: 2px solid var(--cor-vermelho);
+    box-shadow: 0px 4px 6px #90271930;
+
+    text-align: center;
+    font-weight: bold;
+}
+
+#resultado-converter:empty {
+    display: none;
+}
+
+#resultado-converter span {
+    display: block;
+    font-size: 18px;
+    font-weight: normal;
+}
+
+#resultado-converter strong {
+    display: block;
+    font-size: 32px;
+    color: var(--cor-vermelho);
+    margin-top: 8px;
+}
+
+#btn-converter {
+    width: 100%;
+}
+
+#btn-converter:hover{
+    transform: scale(1.02);
+}
+
+#btn-converter:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+#resultado-converter.erro {
+    background-color: var(--cor-vermelho);
+    color: var(--cor-para-caixa);
+}
+
+#voltar-topo {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+
+    width: 50px;
+    height: 50px;
+
+    background-color: var(--cor-verde-escuro);
+    color: var(--cor-beje);
+
+    border: none;
+    border-radius: 50%;
+
+    font-size: 25px;
+    cursor: pointer;
+
+    z-index: 2000;
+}
+
+#voltar-topo:hover {
+    background-color: var(--cor-vermelho);
+}
+
+::-webkit-scrollbar {
+    width: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background-color: var(--cor-beje);
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: var(--cor-vermelho);
+    border-radius: 20px;
+    border: 2px solid var(--cor-beje);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background-color: var(--cor-marrom-esverdeado);
 }
