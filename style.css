@@ -47,7 +47,7 @@ header{
     padding: 20px 5%;
     height: 100vh;
 
-    background-image: url(/imagens/panda_vermelho_fundo.jpeg);
+    background-image: url(imagens/panda_vermelho_fundo.jpeg);
     background-size: cover;
     background-position: center;
 }
@@ -730,7 +730,7 @@ footer p{
     display: none;
 }
 
-#resultado-converter {
+.resultado-converter {
     color: var(--cor-beje);
     background-color: var(--cor-marrom-esverdeado);
 
@@ -745,42 +745,42 @@ footer p{
     font-weight: bold;
 }
 
-#resultado-converter:empty {
+.resultado-converter:empty {
     display: none;
 }
 
-#resultado-converter span {
+.resultado-converter span {
     display: block;
     font-size: 18px;
     font-weight: normal;
 }
 
-#resultado-converter strong {
+.resultado-converter strong {
     display: block;
     font-size: 32px;
     color: var(--cor-vermelho);
     margin-top: 8px;
 }
 
-#btn-converter {
+.btn-converter {
     width: 100%;
 }
 
-#btn-converter:hover{
+.btn-converter:hover{
     transform: scale(1.02);
 }
 
-#btn-converter:disabled {
+.btn-converter:disabled {
     opacity: 0.6;
     cursor: wait;
 }
 
-#resultado-converter.erro {
+.resultado-converter.erro {
     background-color: var(--cor-vermelho);
     color: var(--cor-para-caixa);
 }
 
-#voltar-topo {
+.voltar-topo {
     position: fixed;
     bottom: 25px;
     right: 25px;
@@ -788,7 +788,7 @@ footer p{
     width: 50px;
     height: 50px;
 
-    background-color: var(--cor-verde-escuro);
+    background-color: var(--cor-marrom-esverdeado);
     color: var(--cor-beje);
 
     border: none;
@@ -800,7 +800,7 @@ footer p{
     z-index: 2000;
 }
 
-#voltar-topo:hover {
+.voltar-topo:hover {
     background-color: var(--cor-vermelho);
 }
 
