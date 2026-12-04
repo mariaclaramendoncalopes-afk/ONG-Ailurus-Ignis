@@ -200,7 +200,6 @@ header h1{
 }
 
 
-/*Sobre nós*/
 .sobre .apresentacao .texto-sobre{
     background-color: var(--cor-para-caixa);
     padding: 30px;
@@ -210,7 +209,6 @@ header h1{
 .sobre .apresentacao .texto-sobre p{
     padding: 10px;
     text-align: left;
-    /* color: var(--cor-vermelho); */
 }
 
 .sobre .imagem-sobre img{
@@ -221,8 +219,6 @@ header h1{
 }
 
 
-
-/*Projetos*/
 .projetos .container-projetos{
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -259,9 +255,6 @@ header h1{
 }
 
 
-
-
-/*Galeria*/
 .galeria h2{
     text-align: center;
     padding: 20px;
@@ -300,9 +293,6 @@ header h1{
 }
 
 
-
-
-/*doar*/
 .doar h2{
     margin-top: 30px;
 }
@@ -479,7 +469,7 @@ footer p{
     gap: 10px;
 }
 
-.rodape-nav_bar, ul, a{
+.rodape-nav_bar ul, .rodape-nav_bar a{
     list-style: none;
     text-decoration: none;
     color: var(--cor-para-caixa);
@@ -542,6 +532,14 @@ footer p{
     100%{
         border: 3px solid #ff00bb;
         box-shadow: 5px 6px 3px #ff00bb67;
+    }
+}
+
+@keyframes pinAnimado {
+    from {
+        filter: hue-rotate(0deg);
+    } to {
+        filter: hue-rotate(360deg);
     }
 }
 
@@ -650,6 +648,55 @@ footer p{
     .container-formulario{
         width: 80%;
     }
+}
+
+.container-mapa {
+    width: 90%;
+    max-width: 1200px;
+    margin: 40px auto;
+    text-align: center;
+}
+
+.mapa {
+    width: 100%;
+    height: 450px;
+    border-radius: 15px;
+    border: 1px solid var(--cor-marrom-esverdeado);
+    box-shadow: 0 4px 15px var(--cor-verde-escuro);
+}
+
+.leaflet-marker-icon {
+    animation: pinAnimado 6s linear infinite;
+}
+
+.popup-mapa {
+    text-align: center;
+    min-width: 150px;
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+    background-color: var(--cor-vermelho);
+}
+
+.popup-mapa h3 {
+    color: var(--cor-beje);
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.popup-mapa p {
+    color: var(--cor-para-caixa);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.leaflet-container a.leaflet-popup-close-button {
+    color: var(--cor-beje);
+}
+
+.leaflet-container a.leaflet-popup-close-button:hover {
+    color: var(--cor-para-caixa);
 }
 
 .campo-padrao {

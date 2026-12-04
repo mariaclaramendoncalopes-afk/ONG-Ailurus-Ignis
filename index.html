@@ -4,8 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>INSTITUTO AI</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
     <link rel="stylesheet" href="style.css">
     <link rel="shortcut icon" href="/imagens/logo.png" type="image/x-icon">
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
     <script src="/js/form.js" defer></script>
     <script src="/js/script.js" defer></script>
@@ -106,6 +109,11 @@
                         <img src="/imagens/conhecer-panda.jpg" alt="">
                     </div>
                 </div>
+                    
+                <section class="container-mapa">
+                    <h2>Localidade: Panda-vermelho</h2>
+                    <div class="mapa" id="mapa"></div>
+                </section>
 
             </article>
         </section>
@@ -312,7 +320,7 @@
                             placeholder="email@gmail.com"
                             required
                         />
-                        <!-- <span id="mensagem-email" aria-live="polite"></span> -->
+                        
 
                         <label for="telefone">Telefone:</label>
                         <input 
@@ -482,7 +490,7 @@
         </div>
     </footer>
 
-    <button id="voltar-topo" type="button" aria-label="Voltar ao topo" hidden></button>
+    <button id="voltar-topo" type="button" hidden>⬆</button>
 
 </body>
 </html>
